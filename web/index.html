@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pawi the Climate Pawikan</title>
+  <link rel="stylesheet" href="/web/style.css">
+  <script src="/web/chat.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="mascot-panel" aria-label="Pawi, your pawikan buddy">
+      <div
+        id="mascot"
+        class="mascot"
+        data-expression="neutral"
+        data-state="idle"
+        data-render="svg"
+        role="img"
+        aria-label="Pawi the baby sea turtle. Pawi is ready to chat."
+      >
+        <div class="mascot-stage">
+          <svg class="mascot-svg pawi-svg" viewBox="0 0 200 200" focusable="false" aria-hidden="true">
+            <ellipse class="glow" cx="100" cy="112" rx="94" ry="84"/>
+
+            <g class="think-dots">
+              <circle cx="152" cy="46" r="4"/>
+              <circle cx="166" cy="36" r="5"/>
+              <circle cx="181" cy="25" r="6"/>
+            </g>
+
+            <g class="pawi-bob">
+              <!-- back flipper -->
+              <ellipse class="skin outline" cx="34" cy="152" rx="24" ry="11" transform="rotate(-28 34 152)"/>
+              <!-- shell -->
+              <path class="shell" d="M18 176 C14 118 54 76 102 76 C150 76 188 118 184 176 Q101 196 18 176 Z"/>
+              <path class="scute" d="M86 98 L118 98 L130 120 L102 136 L74 120 Z M74 120 L44 134 M130 120 L160 134 M86 98 L70 84 M118 98 L134 84 M102 136 L102 182"/>
+              <!-- front flipper -->
+              <ellipse class="skin outline" cx="168" cy="160" rx="26" ry="11" transform="rotate(24 168 160)"/>
+
+              <g class="pawi-head">
+                <ellipse class="skin outline head" cx="106" cy="92" rx="46" ry="40"/>
+                <ellipse class="muzzle" cx="118" cy="106" rx="23" ry="15"/>
+                <circle class="nostril" cx="124" cy="100" r="2"/>
+                <circle class="nostril" cx="133" cy="100" r="2"/>
+                <circle class="cheek" cx="80" cy="106" r="7"/>
+                <circle class="cheek" cx="140" cy="110" r="7"/>
+
+                <!-- eyes: open by default; closed arcs are shown by mood rules in style.css -->
+                <g class="eye eye-l">
+                  <g class="eye-open">
+                    <ellipse class="eye-white" cx="90" cy="86" rx="9.5" ry="11"/>
+                    <circle class="pupil" cx="93" cy="88" r="6"/>
+                    <circle class="glint" cx="95.5" cy="85" r="2"/>
+                  </g>
+                  <path class="eye-closed" d="M81 90 Q90 80 99 90"/>
+                </g>
+                <g class="eye eye-r">
+                  <g class="eye-open">
+                    <ellipse class="eye-white" cx="126" cy="86" rx="9.5" ry="11"/>
+                    <circle class="pupil" cx="129" cy="88" r="6"/>
+                    <circle class="glint" cx="131.5" cy="85" r="2"/>
+                  </g>
+                  <path class="eye-closed" d="M117 90 Q126 80 135 90"/>
+                </g>
+
+                <!-- brows -->
+                <path class="brow brow-l" d="M80 70 Q90 64 100 69"/>
+                <path class="brow brow-r" d="M116 69 Q126 64 136 70"/>
+
+                <!-- mouths: one per mood -->
+                <path class="mouth mood-el m-neutral" d="M102 114 Q113 121 124 114"/>
+                <g class="mood-el m-happy">
+                  <path class="mouth-fill" d="M98 108 Q113 132 128 108 Z"/>
+                  <path class="tongue" d="M106 120 Q113 114 120 120 Q113 128 106 120 Z"/>
+                </g>
+                <ellipse class="mouth-fill mood-el m-curious" cx="114" cy="116" rx="5" ry="6.5"/>
+                <path class="mouth mood-el m-encouraging" d="M97 109 Q113 128 129 109"/>
+                <path class="mouth mood-el m-proud" d="M101 112 Q113 124 125 112"/>
+                <path class="mouth mood-el m-concerned" d="M102 120 Q113 111 124 120"/>
+                <g class="mood-el m-playful">
+                  <path class="mouth" d="M99 108 Q113 126 127 108"/>
+                  <path class="tongue" d="M114 117 Q114 130 122 128 Q128 124 124 114 Z"/>
+                </g>
+                <path class="mouth mood-el m-oops" d="M100 118 q4 -7 8 0 t8 0 t8 0"/>
+              </g>
+
+              <!-- small marks near the head: one set per mood -->
+              <g class="mood-el mark-el k-happy">
+                <path class="mark-fill" transform="translate(156 44)" d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5 Z"/>
+                <path class="mark-fill" transform="translate(172 66) scale(.55)" d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5 Z"/>
+              </g>
+              <g class="mood-el mark-el k-curious">
+                <path class="mark-stroke" d="M146 40 C146 30 162 30 162 40 C162 47 154 47 154 55"/>
+                <circle class="mark-dot" cx="154" cy="64" r="2.8"/>
+              </g>
+              <g class="mood-el mark-el k-encouraging">
+                <path class="mark-fill" transform="translate(158 44)" d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5 Z"/>
+                <path class="mark-fill" transform="translate(48 54) scale(.7)" d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5 Z"/>
+                <path class="mark-fill" transform="translate(176 72) scale(.5)" d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5 Z"/>
+              </g>
+              <g class="mood-el mark-el k-proud">
+                <path class="mark-fill" transform="translate(158 44) scale(1.3)" d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5 Z"/>
+                <path class="mark-fill" transform="translate(44 58) scale(.6)" d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5 Z"/>
+              </g>
+              <g class="mood-el mark-el k-concerned">
+                <path class="drop" transform="translate(154 60)" d="M0 -10 C0 -10 -8 0 -8 5 C-8 10 -4 13 0 13 C4 13 8 10 8 5 C8 0 0 -10 0 -10 Z"/>
+              </g>
+              <g class="mood-el mark-el k-playful">
+                <path class="mark-stroke" d="M138 52 q7 -10 14 0 t14 0"/>
+                <path class="mark-fill" transform="translate(52 56) scale(.6)" d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5 Z"/>
+              </g>
+              <g class="mood-el mark-el k-oops">
+                <path class="mark-stroke" d="M156 34 L156 52"/>
+                <circle class="mark-dot" cx="156" cy="62" r="2.8"/>
+                <path class="drop" transform="translate(44 70)" d="M0 -10 C0 -10 -8 0 -8 5 C-8 10 -4 13 0 13 C4 13 8 10 8 5 C8 0 0 -10 0 -10 Z"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p id="mascot-caption" class="mascot-caption" aria-live="polite">Pawi is ready to chat</p>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <h1>🐢 Pawi the Climate Pawikan</h1>
+          <p>Hi! I'm Pawi. Ask me about weather, typhoons, trees, the sea, and how kids can help the Earth. (SDG 13: Climate Action)</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="about-open" class="about-btn" aria-haspopup="dialog">💡 What Pawi can do</button>
+          <button type="button" id="reset" disabled>New conversation</button>
+        </div>
+      </header>
+      <div class="status-row">
+        <p id="status" role="status">Connecting…</p>
+        <p id="memory-pill" class="memory-pill" aria-live="polite" hidden></p>
+      </div>
+      <section id="chips" aria-label="Ideas to ask">
+        <button type="button" class="chip" disabled>Why is it so hot?</button>
+        <button type="button" class="chip" disabled>Quiz me!</button>
+        <button type="button" class="chip" disabled>How do I get ready for a typhoon?</button>
+        <button type="button" class="chip" disabled>Weather in Cagayan de Oro today and tomorrow?</button>
+        <button type="button" class="chip" disabled>Score my eco week!</button>
+        <button type="button" class="chip" disabled>How can I help the Earth?</button>
+      </section>
+      <p id="empty-hint" class="empty-hint" hidden>Pick an idea above or type a question to start chatting with Pawi!</p>
+      <section id="messages" aria-label="Conversation" aria-live="polite"></section>
+      <form id="chat">
+        <label for="message">Type your question for Pawi</label>
+        <textarea
+          id="message"
+          rows="2"
+          maxlength="400"
+          placeholder="Ask Pawi a question… (Enter to send, Shift+Enter for a new line)"
+          required
+        ></textarea>
+        <div class="form-footer">
+          <button type="submit" id="send" disabled>Send 🌍</button>
+          <span id="char-count" class="char-count" aria-live="polite">0 / 400</span>
+        </div>
+      </form>
+      <p class="note">Pawi is a learning buddy, not a rescue service. In an emergency, tell a grown-up or call 911. Please don't share private details.</p>
+    </main>
+  </div>
+
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-body">
+      <h2 id="about-title">🐢 Hi, I'm Pawi! Here's what I can do</h2>
+      <p class="about-intro">I'm a baby pawikan (sea turtle) who helps Filipino kids in Grades 1 to 6 learn about the Earth. Everything I do supports <strong>UN SDG 13: Climate Action</strong>.</p>
+
+      <section class="about-card can" aria-labelledby="about-can">
+        <h3 id="about-can">✅ I can help you with</h3>
+        <ul>
+          <li>Explaining climate change, weather vs. climate, typhoons (bagyo), floods, hot days, trees, the sea, and pawikan in kid-friendly English, Tagalog, or Taglish.</li>
+          <li>Using my <strong>6 helpers</strong>: 📚 searching my notes, ☀️ today's and tomorrow's weather for a Philippine city or town, 🌱 scoring your eco week (up to 42 points), 🎒 making go-bag and safety checklists, 📝 quizzing you one question at a time, and 💛 remembering your nickname, grade, and favorite thing in this chat.</li>
+          <li>Pointing you to <strong>911</strong> and <strong>DOST-PAGASA</strong> when something is urgent or you need official warnings.</li>
+          <li>Showing <strong>"How Pawi figured it out"</strong> under my answers, so you can see which helpers and notes I used.</li>
+        </ul>
+      </section>
+
+      <section class="about-card cant" aria-labelledby="about-cant">
+        <h3 id="about-cant">🚫 I can't help with</h3>
+        <ul>
+          <li><strong>Emergencies or rescue.</strong> I'm a learning buddy. If someone is hurt or in danger, tell a grown-up right now or call 911. For official storm warnings, check DOST-PAGASA.</li>
+          <li><strong>Medical advice, unrelated homework, games, or grown-up topics.</strong> I only know about the Earth, weather, nature, and kid-friendly eco actions.</li>
+          <li><strong>Private details.</strong> Please don't share your full name, address, school, phone number, or email. I'll remove them. A nickname is just fine!</li>
+          <li><strong>Being perfect.</strong> My notes are team-written kid summaries (synthetic), aligned with sources such as NASA Science, DOST-PAGASA, and DENR. They are not official advisories. If I'm not sure, I'll say so, and it's always good to ask a teacher or parent.</li>
+        </ul>
+      </section>
+
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" id="about-close" class="about-close">Close</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

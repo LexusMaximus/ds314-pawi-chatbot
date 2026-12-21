@@ -1,0 +1,416 @@
+:root {
+  font: 18px/1.55 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #0f3b3a;
+  background: #e6f6f4;
+  --ink: #0f3b3a;
+  --muted: #2f6b64;
+  --teal: #0b6e63;
+  --teal-dark: #08584f;
+  --green: #35b58c;
+  --mint: #d4f1e6;
+  --seafoam: #e6f6f4;
+  --yellow: #ffd24d;
+  --yellow-hover: #ffc629;
+  --error: #9e2a2b;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; }
+
+/* ---------- Layout: compact mascot strip on small screens, left companion column on wide screens ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 46rem;
+  margin: 1.5rem auto;
+}
+main { min-width: 0; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.header-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.3rem); color: #0b6e63; }
+header p { margin: .25rem 0; }
+.status-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: .6rem 0; }
+#status { margin: 0; min-height: 1.5em; color: #2f6b64; font-size: .9rem; }
+#status.error { color: #9e2a2b; font-weight: 600; }
+.memory-pill {
+  margin: 0;
+  padding: .2rem .75rem;
+  font-size: .82rem;
+  color: #0b5349;
+  background: #d4f1e6;
+  border: 1px solid #35b58c;
+  border-radius: 1rem;
+}
+#chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .8rem; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  background: #ffd24d;
+  color: #3a2b00;
+  border-radius: 1.4rem;
+  padding: .35rem .85rem;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.chip:hover:not(:disabled) { background: #ffc629; }
+.empty-hint {
+  margin: .6rem 0;
+  padding: .85rem 1rem;
+  border: 2px dashed #8fd3bf;
+  border-radius: 1rem;
+  color: #2f6b64;
+  background: #f3fbfa;
+  font-size: .95rem;
+}
+#messages { max-height: 55vh; overflow-y: auto; padding-right: .25rem; }
+article {
+  border-radius: 1rem;
+  background: white;
+  padding: .65rem .95rem;
+  margin: .6rem 0;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 3px #0b6e6322;
+}
+article .speaker { display: block; font-size: .78rem; font-weight: 700; opacity: .8; margin-bottom: .15rem; }
+article .message-text { white-space: pre-wrap; }
+article.user { background: #c9ecf0; margin-left: 2rem; }
+article.user.redacted { background: #eef2f2; color: #4e6362; font-style: italic; }
+article.assistant { border-left: .45rem solid #35b58c; margin-right: 1rem; }
+article.assistant.failed { border-left-color: #9e2a2b; background: #fff6f5; }
+article.failed .speaker::before { content: "⚠ "; color: #9e2a2b; }
+article .speak {
+  display: inline-block;
+  margin-top: .45rem;
+  padding: .2rem .85rem;
+  font-size: .8rem;
+  background: #e6f6f4;
+  color: #0b6e63;
+  border: 1px solid #35b58c;
+}
+article .speak:hover:not(:disabled) { background: #d4f1e6; }
+#chat { display: grid; gap: .45rem; margin-top: 1.1rem; }
+textarea, button { font: inherit; }
+textarea { width: 100%; padding: .6rem; border: 2px solid #35b58c; border-radius: .8rem; resize: vertical; }
+.form-footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.char-count { font-size: .82rem; color: #2f6b64; }
+button {
+  width: fit-content;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 0;
+  border-radius: 1.4rem;
+  background: #0b6e63;
+  color: white;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #08584f; }
+button:disabled { opacity: .55; cursor: default; }
+.chip:hover:not(:disabled) { background: #ffc629; }
+article .speak:hover:not(:disabled) { background: #d4f1e6; }
+:where(button, textarea, summary):focus-visible {
+  outline: 3px solid #0b6e63;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+.note { font-size: .8rem; color: #2f6b64; margin-top: .9rem; }
+
+/* "What Pawi can do" button */
+.about-btn { background: #ffffff; color: #0b6e63; border: 2px solid #35b58c; }
+.about-btn:hover:not(:disabled) { background: #d4f1e6; }
+
+/* ---------- Mascot panel ---------- */
+.mascot-panel {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 .6rem;
+}
+.mascot { position: relative; width: 5.25rem; flex: none; }
+.mascot-stage { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+.mascot-svg, .mascot-img { display: block; width: 100%; height: 100%; }
+.mascot-img { position: absolute; inset: 0; object-fit: contain; }
+.mascot[data-render="png"] .mascot-svg { display: none; }
+.mascot-caption {
+  margin: 0;
+  padding: .3rem .8rem;
+  font-size: .85rem;
+  color: #0b5349;
+  background: #ffffff;
+  border: 1px solid #8fd3bf;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px #0b6e6322;
+}
+
+@media (min-width: 880px) {
+  .layout {
+    max-width: 64rem;
+    grid-template-columns: 15rem minmax(0, 46rem);
+    column-gap: 1.25rem;
+    justify-content: center;
+  }
+  .mascot-panel {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: .6rem;
+    margin: 0;
+    padding: 1.25rem .5rem 1.75rem;
+    text-align: center;
+    /* Fades out completely before any edge so there is no rectangle seam against #e6f6f4. */
+    background: radial-gradient(
+      ellipse closest-side at 50% 40%,
+      #cdeee5 0%,
+      rgba(205, 238, 229, 0) 95%
+    );
+  }
+  .mascot { width: 13rem; }
+  .mascot-caption { max-width: 12rem; }
+}
+
+/* ---------- Mascot SVG: parts ---------- */
+.pawi-svg { overflow: visible; }
+.pawi-svg .skin { fill: #6fcaa2; }
+.pawi-svg .outline { stroke: #0b6e63; stroke-width: 3; stroke-linejoin: round; }
+.pawi-svg .shell { fill: #0b6e63; stroke: #ffd24d; stroke-width: 5; stroke-linejoin: round; transition: stroke .3s ease; }
+.pawi-svg .scute { fill: none; stroke: #35b58c; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.pawi-svg .muzzle { fill: #b9e8d5; }
+.pawi-svg .nostril { fill: #0b6e63; }
+.pawi-svg .cheek { fill: #ff9f8f; opacity: .55; transition: opacity .3s ease; }
+.pawi-svg .eye-white { fill: #ffffff; stroke: #0b6e63; stroke-width: 2; }
+.pawi-svg .pupil { fill: #0f3b3a; }
+.pawi-svg .glint { fill: #ffffff; }
+.pawi-svg .eye-closed { display: none; fill: none; stroke: #0f3b3a; stroke-width: 3.5; stroke-linecap: round; }
+.pawi-svg .brow { fill: none; stroke: #0b6e63; stroke-width: 4; stroke-linecap: round; }
+.pawi-svg .mouth { fill: none; stroke: #0f3b3a; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.pawi-svg .mouth-fill { fill: #0f3b3a; }
+.pawi-svg .tongue { fill: #ff9aa2; }
+.pawi-svg .glow { fill: #ffd24d; opacity: .2; transition: opacity .3s ease; }
+.pawi-svg .mark-fill { fill: #ffd24d; stroke: #e0a800; stroke-width: 1.5; stroke-linejoin: round; }
+.pawi-svg .mark-stroke { fill: none; stroke: #0b6e63; stroke-width: 4; stroke-linecap: round; }
+.pawi-svg .mark-dot { fill: #0b6e63; }
+.pawi-svg .drop { fill: #bfe9f1; stroke: #5aa9bd; stroke-width: 1.5; }
+.pawi-svg .think-dots { display: none; fill: #35b58c; }
+
+.pawi-svg .brow,
+.pawi-svg .pupil,
+.pawi-svg .eye-open { transform-box: fill-box; transform-origin: center; transition: transform .25s ease; }
+.pawi-svg .pawi-head { transform-box: view-box; transform-origin: 106px 138px; transition: transform .3s ease; }
+
+/* ---------- Mascot SVG: moods (keep identical to EXPRESSIONS in agent/prompt.py and web/chat.js) ---------- */
+.pawi-svg .mood-el { display: none; }
+
+.mascot[data-expression="neutral"] .m-neutral,
+.mascot[data-expression="happy"] .m-happy,
+.mascot[data-expression="curious"] .m-curious,
+.mascot[data-expression="encouraging"] .m-encouraging,
+.mascot[data-expression="proud"] .m-proud,
+.mascot[data-expression="concerned"] .m-concerned,
+.mascot[data-expression="playful"] .m-playful,
+.mascot[data-expression="oops"] .m-oops,
+.mascot[data-expression="happy"] .k-happy,
+.mascot[data-expression="curious"] .k-curious,
+.mascot[data-expression="encouraging"] .k-encouraging,
+.mascot[data-expression="proud"] .k-proud,
+.mascot[data-expression="concerned"] .k-concerned,
+.mascot[data-expression="playful"] .k-playful,
+.mascot[data-expression="oops"] .k-oops { display: inline; }
+
+/* Eyes */
+.mascot[data-expression="proud"] .eye-open,
+.mascot[data-expression="playful"] .eye-r .eye-open { display: none; }
+.mascot[data-expression="proud"] .eye-closed,
+.mascot[data-expression="playful"] .eye-r .eye-closed { display: inline; }
+
+/* Brows */
+.mascot[data-expression="happy"] .brow,
+.mascot[data-expression="proud"] .brow { transform: translateY(-3px); }
+.mascot[data-expression="encouraging"] .brow { transform: translateY(-5px); }
+.mascot[data-expression="curious"] .brow-l { transform: translateY(-6px) rotate(-6deg); }
+.mascot[data-expression="concerned"] .brow-l { transform: translateY(-2px) rotate(-16deg); }
+.mascot[data-expression="concerned"] .brow-r { transform: translateY(-2px) rotate(16deg); }
+.mascot[data-expression="playful"] .brow-r { transform: translateY(-5px) rotate(8deg); }
+.mascot[data-expression="oops"] .brow-l { transform: translateY(-5px) rotate(-10deg); }
+.mascot[data-expression="oops"] .brow-r { transform: translateY(-5px) rotate(10deg); }
+
+/* Pupils */
+.mascot[data-expression="curious"] .pupil { transform: translate(2px, -2px) scale(1.15); }
+.mascot[data-expression="happy"] .pupil,
+.mascot[data-expression="encouraging"] .pupil { transform: scale(1.08); }
+.mascot[data-expression="oops"] .pupil { transform: scale(.7); }
+
+/* Head pose */
+.mascot[data-expression="proud"] .pawi-head { transform: translateY(-3px) rotate(-3deg); }
+.mascot[data-expression="curious"] .pawi-head { transform: rotate(5deg); }
+.mascot[data-expression="concerned"] .pawi-head { transform: translateY(2px) rotate(-2deg); }
+.mascot[data-expression="playful"] .pawi-head { transform: rotate(-5deg); }
+
+/* Shell glow and accents */
+.mascot[data-expression="neutral"] .glow { opacity: .2; }
+.mascot[data-expression="happy"] .glow { opacity: .38; }
+.mascot[data-expression="curious"] .glow { opacity: .26; }
+.mascot[data-expression="encouraging"] .glow { opacity: .5; }
+.mascot[data-expression="proud"] .glow { opacity: .5; }
+.mascot[data-expression="playful"] .glow { opacity: .34; }
+.mascot[data-expression="concerned"] .glow,
+.mascot[data-expression="oops"] .glow { fill: #35b58c; opacity: .12; }
+.mascot[data-expression="happy"] .cheek,
+.mascot[data-expression="encouraging"] .cheek,
+.mascot[data-expression="proud"] .cheek,
+.mascot[data-expression="playful"] .cheek { opacity: .85; }
+.mascot[data-expression="concerned"] .cheek { opacity: .3; }
+.mascot[data-expression="concerned"] .shell,
+.mascot[data-expression="oops"] .shell { stroke: #8fd3bf; }
+
+/* ---------- Mascot states (idle, thinking, error) ---------- */
+.mascot[data-state="idle"] .pawi-bob { animation: pawi-bob 4s ease-in-out infinite; }
+.mascot[data-state="idle"] .eye-open { animation: pawi-blink 5.5s infinite; }
+
+.mascot[data-state="thinking"] .pawi-bob { animation: pawi-bob 1.6s ease-in-out infinite; }
+.mascot[data-state="thinking"] .think-dots { display: inline; }
+.mascot[data-state="thinking"] .think-dots circle { animation: pawi-dot 1.2s ease-in-out infinite; }
+.mascot[data-state="thinking"] .think-dots circle:nth-child(2) { animation-delay: .2s; }
+.mascot[data-state="thinking"] .think-dots circle:nth-child(3) { animation-delay: .4s; }
+.mascot[data-state="thinking"] .glow { animation: pawi-glow 1.6s ease-in-out infinite; }
+.mascot[data-state="thinking"] .pawi-head { transform: rotate(4deg); }
+.mascot[data-state="thinking"] .pupil { transform: translate(3px, -4px); }
+.mascot[data-state="thinking"] .eye-open { display: inline; }
+.mascot[data-state="thinking"] .eye-closed { display: none; }
+.mascot[data-state="thinking"] .mark-el { display: none; }
+
+/* Error always shows the "oops" face, whatever the last mood was. */
+.mascot[data-state="error"] .mood-el:not(.m-oops):not(.k-oops) { display: none; }
+.mascot[data-state="error"] .m-oops,
+.mascot[data-state="error"] .k-oops { display: inline; }
+.mascot[data-state="error"] .eye-open { display: inline; }
+.mascot[data-state="error"] .eye-closed { display: none; }
+.mascot[data-state="error"] .brow-l { transform: translateY(-5px) rotate(-10deg); }
+.mascot[data-state="error"] .brow-r { transform: translateY(-5px) rotate(10deg); }
+.mascot[data-state="error"] .pupil { transform: scale(.7); }
+.mascot[data-state="error"] .pawi-head { transform: none; }
+.mascot[data-state="error"] .glow { fill: #9e2a2b; opacity: .14; }
+.mascot[data-state="error"] .shell { stroke: #8fd3bf; }
+.mascot[data-state="error"] .cheek { opacity: .3; }
+.mascot[data-state="error"] .pawi-bob { animation: pawi-shake .5s ease-in-out 1; }
+.mascot[data-state="error"] .mascot-stage { filter: saturate(.85); }
+
+@keyframes pawi-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes pawi-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.08); }
+}
+@keyframes pawi-dot {
+  0%, 100% { opacity: .25; }
+  50% { opacity: 1; }
+}
+@keyframes pawi-glow {
+  0%, 100% { opacity: .15; }
+  50% { opacity: .42; }
+}
+@keyframes pawi-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+@keyframes pawi-pop {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- "How Pawi figured it out" trace ---------- */
+.trace-details {
+  margin-top: .55rem;
+  border: 1px solid #8fd3bf;
+  border-radius: .8rem;
+  background: #f3fbfa;
+  font-size: .85rem;
+}
+.trace-details summary {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: 0 .8rem;
+  color: #0b5349;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.trace-details summary::-webkit-details-marker { display: none; }
+.trace-details summary::before { content: "▸"; color: #0b6e63; }
+.trace-details[open] summary::before { content: "▾"; }
+.trace-note { margin: .1rem .8rem .3rem; color: #2f6b64; }
+.trace-list { margin: 0; padding: 0 .8rem .6rem 2rem; }
+.trace-step { margin: .35rem 0; }
+.trace-main { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.trace-kind {
+  padding: 0 .5rem;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #0b5349;
+  background: #d4f1e6;
+  border-radius: .6rem;
+}
+.trace-name { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: .82rem; }
+.trace-status { padding: 0 .5rem; font-size: .75rem; border-radius: .6rem; background: #eef2f2; color: #4e6362; }
+.trace-status.is-ok { background: #d4f1e6; color: #0b5349; }
+.trace-status.is-blocked { background: #ffe7a3; color: #3a2b00; }
+.trace-status.is-error,
+.trace-status.is-no_match { background: #fde8e7; color: #9e2a2b; }
+.trace-ms { color: #2f6b64; font-size: .78rem; }
+.trace-sources { margin-top: .15rem; color: #2f6b64; overflow-wrap: anywhere; }
+
+/* ---------- "What Pawi can do" dialog ---------- */
+dialog#about-dialog {
+  width: min(38rem, calc(100% - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 3px solid #35b58c;
+  border-radius: 1.2rem;
+  background: #f3fbfa;
+  color: #0f3b3a;
+  box-shadow: 0 12px 40px #0b6e6355;
+  overflow: hidden;
+}
+dialog#about-dialog[open] { animation: pawi-pop .2s ease-out; }
+dialog#about-dialog::backdrop { background: rgba(15, 59, 58, .55); }
+.dialog-body { max-height: calc(100vh - 2rem - 6px); padding: 1.1rem 1.25rem 1.2rem; overflow-y: auto; }
+.dialog-body h2 { margin: 0 0 .4rem; font-size: 1.35rem; color: #0b6e63; }
+.dialog-body h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: #0b5349; }
+.about-intro { margin: 0 0 .8rem; font-size: .95rem; }
+.about-card { margin: .7rem 0; padding: .7rem .95rem; border-radius: 1rem; background: #ffffff; box-shadow: 0 1px 3px #0b6e6322; }
+.about-card.can { border-left: .45rem solid #35b58c; }
+.about-card.cant { border-left: .45rem solid #ffd24d; background: #fffbea; }
+.about-card ul { margin: 0; padding-left: 1.2rem; font-size: .92rem; }
+.about-card li { margin: .35rem 0; }
+.dialog-actions { display: flex; justify-content: flex-end; margin: .9rem 0 0; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .mascot { width: 4.5rem; }
+  .mascot-caption { font-size: .8rem; }
+  .header-actions { width: 100%; }
+}
+@media (max-width: 520px) {
+  body { padding: .6rem; }
+  .layout { margin: .6rem auto; }
+  .mascot { width: 3.75rem; }
+  article.user { margin-left: .8rem; }
+  article.assistant { margin-right: .4rem; }
+  .dialog-body { padding: .9rem 1rem 1rem; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
