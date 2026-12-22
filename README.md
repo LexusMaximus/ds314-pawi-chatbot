@@ -7,7 +7,6 @@
 
 *A friendly baby sea turtle helping pupils in Grades 1–6 (ages 6–12) take on **UN SDG 13: Climate Action**.*
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-0B6E63?style=flat-square)](https://ds314-pawi-chatbot.onrender.com/)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#local-setup)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](#architecture)
 [![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square)](#architecture)
@@ -301,8 +300,6 @@ Error responses: `409` if the previous message is still processing, `429` after 
 4. Under **Environment**, add `GEMINI_API_KEY` and/or `OPENROUTER_API_KEY` (optionally `GEMINI_MODEL` and `OPENROUTER_MODEL`). Render sets `RENDER=true` for you.
 5. Keep a **single worker**, because sessions live in memory.
 6. Deploy, then verify: `GET /` loads, an emergency prompt is blocked by `guard()`, Cagayan de Oro weather returns today + tomorrow, and the "What Pawi can do" dialog opens.
-
-Deployed URL: https://ds314-pawi-chatbot.onrender.com/
 
 </details>
 
