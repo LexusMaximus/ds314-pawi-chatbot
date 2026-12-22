@@ -75,7 +75,7 @@ This section matches the **"💡 What Pawi can do"** dialog (`<dialog id="about-
 - **Child-safe guardrails (`agent/workflow.py`):**
   - A deterministic pre-LLM `guard()` node checks **emergencies** (including Tagalog such as `saklolo` / `may sunog`), **prompt injections**, and **personal information** (Philippine mobile numbers, emails, street/barangay/purok/blk-lot addresses) before any model call.
   - PII messages are stored and shown as `"[private message removed]"` in memory, `/api/session` reloads, next-turn model history, and the live chat bubble.
-  - Playful, harmless prompts (for example, *"pretend you are swimming with fish"*) pass through normally.
+  - Playful, harmless prompts (for example, *"pretend you are swimming with fish"*) pass through normally. There is no explicit profanity filter; when someone curses, Pawi stays in its default state and gives a polite normal reply asking for a topic or question it can help with.
 - **Bounded tool loop:** LangGraph enforces `MAX_DECISIONS = 4` and reserves the final step for a **no-tools synthesis pass**, so earlier tool results are never dropped.
 - **Hybrid mascot expressions:** The model may end a reply with one mood tag such as `<expr: happy>`. `split_expression()` strips it and validates it against `EXPRESSIONS`; deterministic rules override it (see [Mascot moods](#mascot-moods)). The API returns an `expression` and the UI shows it as an inline SVG baby pawikan that changes mood, plus `idle` / `thinking` / `error` states.
 - **Post-hoc `trace`:** Each reply includes a short list of steps (`guard`, `rag`, `tool`) with `kind`, `name`, `status`, `ms`, and source **filenames only**. The UI shows it in a collapsed **"How Pawi figured it out"** panel. It never contains quiz answers, `active_quiz`, raw tool results, or personal information.
@@ -349,6 +349,7 @@ Documentation screenshots live in `docs/screenshots/`.
 - **Render free-tier cold start:** The first request after idle time can take a while. The UI shows a "waking up" message on 502/503/504.
 - **No user accounts or global rate limit:** Protection is an anonymous `HttpOnly` cookie, a per-session lock, and a 60-message cap per session. There is no per-IP or global cap, and clearing cookies starts a new session.
 - **Regex guardrails over-block:** Deterministic checks catch common emergency, injection, and PII patterns, but no regex is exhaustive. Some harmless phrases are treated as emergencies, for example `"I have a headache"` triggers the `EMERGENCY` referral.
+- **No explicit profanity guardrail:** `guard()` does not filter or block swearing. When someone curses, the message reaches the model normally, and Pawi stays in its default state with a polite reply redirecting the user to instructions or topics it can actually answer.
 - **Provider outages:** If Gemini (and OpenRouter, if configured) is unavailable, Pawi returns a canned reply with `failed: true`. That turn is not stored in history, so a page reload will not show it.
 - **Synthetic knowledge base:** Notes are team-written kid summaries, not a live database of official advisories.
 - **BM25 ranking caveat:** Keyword ranking is imperfect. For example, `"Paano makatipid ng kuryente?"` ranks `Clean energy` above `Save electricity` (still within the top 3).
