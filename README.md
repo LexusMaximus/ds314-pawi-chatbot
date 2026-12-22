@@ -23,8 +23,6 @@
 > A kid-friendly climate-change chatbot for Filipino primary school pupils (**Grades 1–6**, ages 6–12), aligned with **UN Sustainable Development Goal 13: Climate Action**. Built as a DS314 Generative AI final project showing how prompt design, retrieval, tool calling, memory, guardrails, and a friendly mascot UI come together in one working web app using **FastAPI**, **LangGraph**, and **Google Gemini** (with optional **OpenRouter**).
 >
 > *For educational use. When asked about real emergencies or official warnings, Pawi refers children to **911** and **DOST-PAGASA**.*
->
-> **Live demo:** https://ds314-pawi-chatbot.onrender.com/
 
 ---
 
