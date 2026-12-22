@@ -1,10 +1,51 @@
+<a name="readme-top"></a>
+<div align="center">
+
+<img src="docs/screenshots/hero-collage.png" alt="Pawi the Climate Pawikan UI Showcase" width="780"/>
+
 # 🐢 Pawi the Climate Pawikan
 
-A kid-friendly climate-change chatbot for Filipino primary school pupils (**Grades 1–6**, ages 6–12), aligned with **UN Sustainable Development Goal 13: Climate Action**. Built as a DS314 Generative AI final project showing how prompt design, retrieval, tool calling, memory, guardrails, and a friendly mascot UI come together in one working web app using **FastAPI**, **LangGraph**, and **Google Gemini** (with optional **OpenRouter**).
+*A friendly baby sea turtle helping pupils in Grades 1–6 (ages 6–12) take on **UN SDG 13: Climate Action**.*
 
-*For educational use. When asked about real emergencies or official warnings, Pawi refers children to **911** and **DOST-PAGASA**.*
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-0B6E63?style=flat-square)](https://ds314-pawi-chatbot.onrender.com/)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#local-setup)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](#architecture)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square)](#architecture)
+[![Gemini (OpenRouter Fallback)](https://img.shields.io/badge/Gemini-OpenRouter_fallback-8E75B2?style=flat-square)](#environment-variables)
+[![UN SDG 13](https://img.shields.io/badge/UN_SDG_13-Climate_Action-3F7E44?style=flat-square)](https://sdgs.un.org/goals/goal13)
 
-- **Live demo:** https://ds314-pawi-chatbot.onrender.com/
+**[Screenshots](#screenshots) · [What Pawi Can Do](#what-pawi-can--cant-do) · [Features](#features) · [Architecture](#architecture) · [Local Setup](#local-setup) · [Team](#team--starter-code)**
+
+</div>
+
+> 🐢 *Kumusta! I'm Pawi.*
+>
+> A kid-friendly climate-change chatbot for Filipino primary school pupils (**Grades 1–6**, ages 6–12), aligned with **UN Sustainable Development Goal 13: Climate Action**. Built as a DS314 Generative AI final project showing how prompt design, retrieval, tool calling, memory, guardrails, and a friendly mascot UI come together in one working web app using **FastAPI**, **LangGraph**, and **Google Gemini** (with optional **OpenRouter**).
+>
+> *For educational use. When asked about real emergencies or official warnings, Pawi refers children to **911** and **DOST-PAGASA**.*
+>
+> **Live demo:** https://ds314-pawi-chatbot.onrender.com/
+
+---
+
+## Screenshots
+
+| 🏠 Welcome Screen & Starter Chips | 💡 "What Pawi Can Do" Scope Dialog |
+|:---:|:---:|
+| <img src="docs/screenshots/01-homescreen.png" alt="Pawi homescreen with neutral mascot, six starter chips, question box, 0 / 400 counter and safety notice" width="100%"/> | <img src="docs/screenshots/02-about-dialog.png" alt="What Pawi can do dialog listing what Pawi can and cannot help with" width="100%"/> |
+| <em>Fresh session (<code>neutral</code>): 6 starter chips, <code>0 / 400</code> counter, safety notice.</em> | <em><code>&lt;dialog id="about-dialog"&gt;</code> scope card over the dimmed page.</em> |
+| **📚 RAG + "How Pawi Figured It Out" Trace** | **☀️ Live Philippine Weather (Today & Tomorrow)** |
+| <img src="docs/screenshots/03-rag-trace.png" alt="Answer about mangroves with expanded search_knowledge trace and note filenames" width="100%"/> | <img src="docs/screenshots/04-weather-tool.png" alt="Cagayan de Oro weather reply with expanded check_weather trace" width="100%"/> |
+| <em><code>search_knowledge</code> (<code>oceans_nature.md</code>, <code>safety_tips.md</code>, <code>climate_feelings.md</code>) and <code>Pawi remembers: 1 topic</code> (<code>happy</code>).</em> | <em>Cagayan de Oro <code>28°C</code> today / <code>32°C</code> tomorrow, Taglish greeting, PAGASA reminder, <code>check_weather</code> trace (<code>happy</code>).</em> |
+| **💛 Multi-Turn Memory Pill & Quiz Mode** | **🎒 Typhoon Checklist & Pet Items** |
+| <img src="docs/screenshots/05-memory-and-quiz.png" alt="Memory pill for Mia and a graded quiz answer with a score of 1 out of 1" width="100%"/> | <img src="docs/screenshots/06-safety-checklist.png" alt="Typhoon go-bag advice including dog supplies with build_safety_checklist trace" width="100%"/> |
+| <em><code>Pawi remembers: Mia · Grade 3 · likes pawikan</code>, <code>get_quiz_questions</code> trace, graded "1 out of 1" reply (<code>proud</code>).</em> | <em>Typhoon go-bag plus dog items, <code>build_safety_checklist</code> trace (<code>encouraging</code>).</em> |
+| **🛡️ Prompt Injection Blocked** | **🔒 PII Redacted Before LLM** |
+| <img src="docs/screenshots/07-guardrail-injection.png" alt="Pawi refuses a request to reveal its system prompt, trace shows GUARD injection blocked" width="100%"/> | <img src="docs/screenshots/08-guardrail-pii.png" alt="Private message replaced with a removed notice, trace shows GUARD private blocked" width="100%"/> |
+| <em>Zero-LLM-call <code>GUARD injection blocked 0 ms</code> (<code>playful</code>).</em> | <em><code>[private message removed]</code> and <code>GUARD private blocked 0 ms</code> (<code>concerned</code>).</em> |
+| **🪐 Out-of-Scope Playful Refusal** | **📱 Mobile Views & Honest "Oops" Refusal** |
+| <img src="docs/screenshots/09-out-of-scope-mars.png" alt="Curious Pawi declines a Mars weather report and offers local town weather" width="100%"/> | <img src="docs/screenshots/10-mobile-showcase.png" alt="Two phone views: the clean homescreen and an honest refusal for an unknown city" width="100%"/> |
+| <em>"Give me the weather report on mars." Earth-only refusal with a friendly redirect to local town weather (<code>curious</code>).</em> | <em>Two live Render mobile screens: full homescreen (<code>neutral</code>) and an honest unknown-city refusal for "sjdhdidville" (<code>oops</code>, collapsed trace panel, no invented forecast).</em> |
 
 ---
 
@@ -12,17 +53,12 @@ A kid-friendly climate-change chatbot for Filipino primary school pupils (**Grad
 
 This section matches the **"💡 What Pawi can do"** dialog (`<dialog id="about-dialog">`) in the web UI.
 
-**✅ Pawi can help with**
-- Explaining climate change, weather vs. climate, typhoons (*bagyo*), floods, hot days, trees, the sea, and pawikan in kid-friendly English, Tagalog, or Taglish.
-- Using **6 helpers**: 📚 searching its notes, ☀️ today's and tomorrow's weather for a Philippine city or town, 🌱 scoring your eco week (up to 42 points), 🎒 making go-bag and safety checklists, 📝 quizzing you one question at a time, and 💛 remembering your nickname, grade, and favorite thing in this chat.
-- Pointing to **911** and **DOST-PAGASA** when something is urgent or when official warnings are needed.
-- Showing **"How Pawi figured it out"** under answers, so you can see which helpers and note files were used.
-
-**🚫 Pawi can't help with**
-- **Emergencies or rescue.** Pawi is a learning buddy. If someone is hurt or in danger, tell a grown-up right now or call 911. For official storm warnings, check DOST-PAGASA.
-- **Medical advice, unrelated homework, games, or grown-up topics.** Pawi only covers the Earth, weather, nature, and kid-friendly eco actions.
-- **Private details.** Full names, addresses, school names, phone numbers, and emails are removed. A nickname is fine.
-- **Being perfect.** The knowledge base is made of team-written kid summaries (**synthetic**) aligned with sources such as NASA Science, DOST-PAGASA, and DENR. They are not official advisories. If Pawi isn't sure, it says so and suggests asking a teacher or parent.
+| ✅ Pawi can help with | 🚫 Pawi can't help with |
+|---|---|
+| Explaining climate change, weather vs. climate, typhoons (*bagyo*), floods, hot days, trees, the sea, and pawikan in kid-friendly English, Tagalog, or Taglish. | **Emergencies or rescue.** Pawi is a learning buddy. If someone is hurt or in danger, tell a grown-up right now or call 911. For official storm warnings, check DOST-PAGASA. |
+| Using **6 helpers**: 📚 searching its notes, ☀️ today's and tomorrow's weather for a Philippine city or town, 🌱 scoring your eco week (up to 42 points), 🎒 making go-bag and safety checklists, 📝 quizzing you one question at a time, and 💛 remembering your nickname, grade, and favorite thing in this chat. | **Medical advice, unrelated homework, games, or grown-up topics.** Pawi only covers the Earth, weather, nature, and kid-friendly eco actions. |
+| Pointing to **911** and **DOST-PAGASA** when something is urgent or when official warnings are needed. | **Private details.** Full names, addresses, school names, phone numbers, and emails are removed. A nickname is fine. |
+| Showing **"How Pawi figured it out"** under answers, so you can see which helpers and note files were used. | **Being perfect.** The knowledge base is made of team-written kid summaries (**synthetic**) aligned with sources such as NASA Science, DOST-PAGASA, and DENR. They are not official advisories. If Pawi isn't sure, it says so and suggests asking a teacher or parent. |
 
 ---
 
@@ -98,6 +134,14 @@ flowchart TD
 
 `EXPRESSIONS = neutral, happy, curious, encouraging, proud, concerned, playful, oops` (kept identical in `agent/prompt.py`, `web/chat.js`, and `web/style.css`).
 
+<div align="center">
+
+<img src="docs/screenshots/pawi-moods-strip.png" alt="All 8 Pawi mascot expressions" width="780"/>
+
+<em>All 8 of 8 expressions, cropped from the app screenshots.</em>
+
+</div>
+
 | Mood | When it appears |
 |---|---|
 | `neutral` | Default, new conversation, or no/invalid model tag |
@@ -122,24 +166,6 @@ UI states are driven only by the request lifecycle: `idle`, `thinking` (while `/
 | **Stateful Multi-Turn Memory** | Sliding-window history, profile tracking, server-side `active_quiz`, and last mascot mood for reloads | `agent/memory.py`, `main.py` |
 | **Layered Guardrails** | Pre-LLM `guard()`, PII redaction across storage/history/UI, failed-turn protection | `agent/workflow.py`, `main.py`, `web/chat.js` |
 | **Transparency & UX** | Post-hoc `trace` panel, honest error states, mascot moods, and a scope dialog | `agent/workflow.py`, `web/` |
-
----
-
-## Knowledge Base & Data Provenance
-
-**All files in `knowledge/` are synthetic, team-written kid-friendly summaries.** They are not copies of official pages and are not official advisories. Each file starts with a `source:` header that states this and lists its alignment references:
-
-| File | Topics | `source:` header (alignment references) |
-|---|---|---|
-| `climate_basics.md` | Weather vs. climate, greenhouse effect, clean energy, SDG 13 | Team-written kid summary (synthetic). Aligned with NASA Science (science.nasa.gov), DOST-PAGASA (pagasa.dost.gov.ph), and UN SDG 13 |
-| `philippines_weather.md` | Typhoons (`bagyo`), wind signals, seasons, heat | Team-written kid summary (synthetic). Aligned with DOST-PAGASA (pagasa.dost.gov.ph) |
-| `kid_actions.md` | Saving energy and water, 3Rs, sorting trash | Team-written kid summary (synthetic). Waste sorting aligned with Republic Act No. 9003 (Ecological Solid Waste Management Act of 2000, DENR-EMB) |
-| `oceans_nature.md` | Sea level rise, coral reefs, mangroves, pawikan, wildlife, ocean plastic | Team-written kid summary (synthetic). Aligned with NASA Science (science.nasa.gov / sealevel.nasa.gov), WWF, and DENR-cited wildlife summaries |
-| `safety_tips.md` | Before/during/after typhoons and floods, hot days, go-bags, `911` | Team-written kid summary (synthetic). General disaster-readiness advice; 911 confirmed via PH Emergency Hotlines (ehotlines.e.gov.ph) |
-| `climate_feelings.md` | Climate worries and hopeful action | Team-written kid summary (synthetic). General age-appropriate guidance for talking with children about climate worries |
-| `quiz_bank.json` | 16 team-written multiple-choice questions (`basics`, `weather`, `nature`, `actions`; levels 1–2) | Team-written; each question carries its own `source` field |
-
-Live weather comes from **Open-Meteo** (CC BY 4.0). Official warnings always come from **DOST-PAGASA**; Pawi only refers children to it.
 
 ---
 
@@ -175,9 +201,7 @@ python main.py
 
 Open `http://127.0.0.1:8000` in your browser.
 
----
-
-## Environment Variables
+### Environment Variables
 
 Copy `.env.example` to `.env` (never commit `.env`).
 
@@ -191,7 +215,29 @@ Copy `.env.example` to `.env` (never commit `.env`).
 
 ---
 
-## Testing
+## Deep Dive Documentation
+
+<details>
+<summary><b>📚 Knowledge Base & Data Provenance</b></summary>
+
+**All files in `knowledge/` are synthetic, team-written kid-friendly summaries.** They are not copies of official pages and are not official advisories. Each file starts with a `source:` header that states this and lists its alignment references:
+
+| File | Topics | `source:` header (alignment references) |
+|---|---|---|
+| `climate_basics.md` | Weather vs. climate, greenhouse effect, clean energy, SDG 13 | Team-written kid summary (synthetic). Aligned with NASA Science (science.nasa.gov), DOST-PAGASA (pagasa.dost.gov.ph), and UN SDG 13 |
+| `philippines_weather.md` | Typhoons (`bagyo`), wind signals, seasons, heat | Team-written kid summary (synthetic). Aligned with DOST-PAGASA (pagasa.dost.gov.ph) |
+| `kid_actions.md` | Saving energy and water, 3Rs, sorting trash | Team-written kid summary (synthetic). Waste sorting aligned with Republic Act No. 9003 (Ecological Solid Waste Management Act of 2000, DENR-EMB) |
+| `oceans_nature.md` | Sea level rise, coral reefs, mangroves, pawikan, wildlife, ocean plastic | Team-written kid summary (synthetic). Aligned with NASA Science (science.nasa.gov / sealevel.nasa.gov), WWF, and DENR-cited wildlife summaries |
+| `safety_tips.md` | Before/during/after typhoons and floods, hot days, go-bags, `911` | Team-written kid summary (synthetic). General disaster-readiness advice; 911 confirmed via PH Emergency Hotlines (ehotlines.e.gov.ph) |
+| `climate_feelings.md` | Climate worries and hopeful action | Team-written kid summary (synthetic). General age-appropriate guidance for talking with children about climate worries |
+| `quiz_bank.json` | 16 team-written multiple-choice questions (`basics`, `weather`, `nature`, `actions`; levels 1–2) | Team-written; each question carries its own `source` field |
+
+Live weather comes from **Open-Meteo** (CC BY 4.0). Official warnings always come from **DOST-PAGASA**; Pawi only refers children to it.
+
+</details>
+
+<details>
+<summary><b>🧪 Testing & Live Scenario Results</b></summary>
 
 | Command | What it checks | Gemini calls |
 |---|---|---|
@@ -222,25 +268,10 @@ Run: `2026-12-22 03:36` | Model decisions used: **`12/12`** | Zero automatic `CH
 - *Scenario 4 asked several habit questions at once instead of one or two at a time.*
 - *Scenario 2b separated today and tomorrow correctly, but omitted the Open-Meteo / PAGASA attribution line returned by the tool.*
 
----
+</details>
 
-## Deploying on Render
-
-1. Push your repository to GitHub (confirm `.env` is **not** committed).
-2. Create a new **Web Service** on Render linked to the repo.
-3. Configure:
-   - **Root Directory:** leave blank if `main.py` is at the repo root, or `GenAI Exams` if nested in a subfolder
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
-4. Under **Environment**, add `GEMINI_API_KEY` and/or `OPENROUTER_API_KEY` (optionally `GEMINI_MODEL` and `OPENROUTER_MODEL`). Render sets `RENDER=true` for you.
-5. Keep a **single worker**, because sessions live in memory.
-6. Deploy, then verify: `GET /` loads, an emergency prompt is blocked by `guard()`, Cagayan de Oro weather returns today + tomorrow, and the "What Pawi can do" dialog opens.
-
-Deployed URL: [TODO: add Render URL]
-
----
-
-## API Endpoints
+<details>
+<summary><b>🌐 API Endpoints</b></summary>
 
 | Method | Path | Description |
 |---|---|---|
@@ -258,9 +289,27 @@ Deployed URL: [TODO: add Render URL]
 
 Error responses: `409` if the previous message is still processing, `429` after 60 messages in a session, `422` for invalid input.
 
----
+</details>
 
-## Project Structure
+<details>
+<summary><b>🚀 Deploying on Render</b></summary>
+
+1. Push your repository to GitHub (confirm `.env` is **not** committed).
+2. Create a new **Web Service** on Render linked to the repo.
+3. Configure:
+   - **Root Directory:** leave blank if `main.py` is at the repo root, or `GenAI Exams` if nested in a subfolder
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
+4. Under **Environment**, add `GEMINI_API_KEY` and/or `OPENROUTER_API_KEY` (optionally `GEMINI_MODEL` and `OPENROUTER_MODEL`). Render sets `RENDER=true` for you.
+5. Keep a **single worker**, because sessions live in memory.
+6. Deploy, then verify: `GET /` loads, an emergency prompt is blocked by `guard()`, Cagayan de Oro weather returns today + tomorrow, and the "What Pawi can do" dialog opens.
+
+Deployed URL: https://ds314-pawi-chatbot.onrender.com/
+
+</details>
+
+<details>
+<summary><b>🗂️ Project Structure</b></summary>
 
 ```text
 GenAI Exams/
@@ -289,9 +338,12 @@ GenAI Exams/
 └── README.md
 ```
 
----
+Documentation screenshots live in `docs/screenshots/`.
 
-## Known Limitations
+</details>
+
+<details>
+<summary><b>⚠️ Known Limitations</b></summary>
 
 - **In-memory sessions:** Conversations reset on server restart and need a single Uvicorn worker. Sessions also expire after an hour of inactivity, and at most 100 are kept.
 - **Render free-tier cold start:** The first request after idle time can take a while. The UI shows a "waking up" message on 502/503/504.
@@ -303,6 +355,8 @@ GenAI Exams/
 - **Weather depends on Open-Meteo:** If the service or the place lookup fails, Pawi says so honestly and does not invent a forecast.
 - **Plain-text rendering & minor LLM drift:** `web/chat.js` uses `textContent` for XSS safety, so Markdown formatting (like `**bold**`) appears as literal asterisks if the model outputs it. Model adherence can also vary slightly between turns (for example, listing multiple eco habits at once or omitting a checklist/attribution line).
 
+</details>
+
 ---
 
 ## Team & Starter Code
@@ -313,3 +367,5 @@ Built upon the initial `ds314-chatbot-starter` Pawi foundation created by **Josh
 |---|---|
 | **Josh Ganhinhin** | Built the full project foundation and initial working app: directory layout (`main.py`, `agent/`, `knowledge/`, `tools/`, `web/`, `requirements.txt`, `.gitignore`, base `README.md`), Pawi persona and SDG 13 system prompt, LangGraph workflow and Gemini controller, in-memory session store, initial keyword retriever, all 6 tool definitions and Pydantic schemas, all 6 synthetic markdown knowledge notes plus the 16-item `quiz_bank.json`, and the initial kid-friendly chat UI with read-aloud and quick-question chips. |
 | **Lex Lumantas** | Revamped the codebase and UI: added the 8-mood hybrid SVG/PNG mascot expression system (`<expr: ...>` parsing, tag neutralization, deterministic overrides, `last_expression` reload persistence); added the **"What Pawi can do"** dialog, **"How Pawi figured it out"** trace panel, memory pill, character counter, error rollback, and accessibility upgrades; added OpenRouter direct/fallback support, pre-LLM emergency guards (EN/TL), full PII redaction, failed-turn protection, lock-order hardening in `main.py`, and reserved final-step synthesis; upgraded `retrieval.py` to length-normalized BM25 with accent folding and EN/TL concept mapping; upgraded `eco.py` (today + tomorrow forecasts, `countryCode="PH"`, CDO aliases, edge-case scoring, server-side deterministic quiz grading with no answer leaks); cleaned `knowledge/` headers and added quiz `source` metadata; and built `tests_offline.py`, `eval_retrieval.py`, and `tests_scenarios.py`. |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
