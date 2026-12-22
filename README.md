@@ -5,7 +5,6 @@ A kid-friendly climate-change chatbot for Filipino primary school pupils (**Grad
 *For educational use. When asked about real emergencies or official warnings, Pawi refers children to **911** and **DOST-PAGASA**.*
 
 - **Live demo:** https://ds314-pawi-chatbot.onrender.com/
-- **Screenshots:** [TODO: add UI screenshots]
 
 ---
 
